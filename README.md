@@ -1,6 +1,6 @@
 # Egislash ON SDK para iOS
 
-Swift Package del SDK del participante de Egislash ON (versión 1.0.1). Es el mismo SDK que corre
+Swift Package del SDK del participante de Egislash ON (versión 1.0.2). Es el mismo SDK que corre
 en web y Android: se ve y se mueve igual, y la marca, los colores y los textos salen de la consola.
 
 ## Integración en 5 minutos
@@ -21,10 +21,10 @@ La llave `sk_` vive solo en tu backend. La app recibe únicamente el `hostedLink
 https://github.com/egislash/egislash-on-ios
 ```
 
-con la regla *Up to Next Major Version* desde `1.0.1`. O en un `Package.swift`:
+con la regla *Up to Next Major Version* desde `1.0.2`. O en un `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/egislash/egislash-on-ios", from: "1.0.1")
+.package(url: "https://github.com/egislash/egislash-on-ios", from: "1.0.2")
 ```
 
 Mínimo iOS 15. Agrega al `Info.plist` de tu app las tres llaves que un flujo puede pedir (cada
@@ -60,8 +60,8 @@ Opcionales: `environment: .sandbox` (QA; por omisión `.production`) y `locale: 
 `link:` con la liga completa (`URL`, p. ej. la de una *universal link*); el ambiente sale de su origen
 y una liga de otro sitio se rechaza. La app nunca le pasa una URL del API al SDK.
 
-Mientras no haya producción, las versiones publicadas traen solo sandbox: pide `.sandbox` o usa la liga
-completa; con producción el SDK responde `failed(sdkError)`.
+Mientras no haya producción, las versiones publicadas traen solo sandbox y el valor por omisión
+(`.production`) usa sandbox. Cuando una versión traiga producción, ese mismo código pasa a producción.
 
 Solo puede haber una visita abierta a la vez; una segunda llamada mientras tanto devuelve
 `.failed(reason: .sdkError, sessionId: nil)`.
@@ -101,6 +101,14 @@ con su checksum en `Package.swift`.
 
 El paquete trae su `PrivacyInfo.xcprivacy` (sin rastreo) y cada componente binario el suyo. Mientras
 el SDK está abierto, iOS no permite impedir capturas de pantalla.
+
+## Versiones
+
+| Versión | Estado |
+|---|---|
+| 1.0.2 | Vigente. Sin producción en el SDK, el valor por omisión (`production`) usa sandbox. |
+| 1.0.1 | Funciona; pedir `production` (el valor por omisión) responde `failed(sdkError)` mientras no haya producción. |
+| 1.0.0 | **Retirada: no usar.** La captura de documento abría una página equivocada. |
 
 ## Licencia
 

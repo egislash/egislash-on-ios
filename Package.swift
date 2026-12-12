@@ -33,14 +33,14 @@ let package = Package(
       path: "Sources/EgislashOnSDK",
       resources: [.copy("Resources/PrivacyInfo.xcprivacy")]
     ),
-    .binaryTarget(name: "App", url: "https://github.com/egislash/egislash-on-ios/releases/download/v1.0.1/App.xcframework.zip", checksum: "a740f8fbf1706f01a7348b17f51974af102b2734181f208e8823851321fa5240"),
-    .binaryTarget(name: "camera_avfoundation", url: "https://github.com/egislash/egislash-on-ios/releases/download/v1.0.1/camera_avfoundation.xcframework.zip", checksum: "305427045e3ff684fa8ea9ff2624bc3b973db2c72d8a1a02bad640813c29c99c"),
-    .binaryTarget(name: "egislash_on_dispositivo", url: "https://github.com/egislash/egislash-on-ios/releases/download/v1.0.1/egislash_on_dispositivo.xcframework.zip", checksum: "edbf3a059fcbd1f114cf9f6baac1ecef898abd203ced960f959b74487fc31744"),
-    .binaryTarget(name: "Flutter", url: "https://github.com/egislash/egislash-on-ios/releases/download/v1.0.1/Flutter.xcframework.zip", checksum: "f70f537039ffcc7b123b6681f8154349f25b74d4b4aae03a8a40408ab842ab52"),
-    .binaryTarget(name: "FlutterPluginRegistrant", url: "https://github.com/egislash/egislash-on-ios/releases/download/v1.0.1/FlutterPluginRegistrant.xcframework.zip", checksum: "366855940567b32822a5e6a1b2bcb957bffc50a0145aa0eb0d07a9dd896014dd"),
-    .binaryTarget(name: "geolocator_apple", url: "https://github.com/egislash/egislash-on-ios/releases/download/v1.0.1/geolocator_apple.xcframework.zip", checksum: "9e7bae3548dd1f6130e4f5613f3ea11b81562e3906e07bd3b02249d5db5099eb"),
-    .binaryTarget(name: "pdfx", url: "https://github.com/egislash/egislash-on-ios/releases/download/v1.0.1/pdfx.xcframework.zip", checksum: "6d7f2ef7416b2fea211be54befe088537d5ab72a6d7a9224696f7ef392b817b2"),
-    .binaryTarget(name: "url_launcher_ios", url: "https://github.com/egislash/egislash-on-ios/releases/download/v1.0.1/url_launcher_ios.xcframework.zip", checksum: "7ddd1875a8884385c191c5b6eaa856d58536d84b5ee62bbdb5e79d01fbd8ccfc"),
-    .binaryTarget(name: "webview_flutter_wkwebview", url: "https://github.com/egislash/egislash-on-ios/releases/download/v1.0.1/webview_flutter_wkwebview.xcframework.zip", checksum: "c7a85d356530e28a15340c7529212de5ed7bbdf92d08472e2f148016444df2d7"),
+    .binaryTarget(name: "App", url: "https://github.com/egislash/egislash-on-ios/releases/download/v1.0.2/App.xcframework.zip", checksum: "7e1a65694b8e6f83c7c2ee09aa9d1b44c287a532cb709c2e687c45d22e20cda7"),
+    .binaryTarget(name: "camera_avfoundation", url: "https://github.com/egislash/egislash-on-ios/releases/download/v1.0.2/camera_avfoundation.xcframework.zip", checksum: "d947fa551d095a4c2625e0723879c6b21e7d6f3306aff25218387ddb52624bd7"),
+    .binaryTarget(name: "egislash_on_dispositivo", url: "https://github.com/egislash/egislash-on-ios/releases/download/v1.0.2/egislash_on_dispositivo.xcframework.zip", checksum: "a8e9be4bd4050080ef03d4a56e09a43c4c9ebbf8c19ca5bf6a56b1d5f70435ec"),
+    .binaryTarget(name: "Flutter", url: "https://github.com/egislash/egislash-on-ios/releases/download/v1.0.2/Flutter.xcframework.zip", checksum: "829ca14aa206e6cd14f120f7d6d7447b6c32a576e9b22232c1063ce66c66f228"),
+    .binaryTarget(name: "FlutterPluginRegistrant", url: "https://github.com/egislash/egislash-on-ios/releases/download/v1.0.2/FlutterPluginRegistrant.xcframework.zip", checksum: "9d797ff57b96e76e08c7e2484f66c2198115fed7975abb945863ae9189680b2e"),
+    .binaryTarget(name: "geolocator_apple", url: "https://github.com/egislash/egislash-on-ios/releases/download/v1.0.2/geolocator_apple.xcframework.zip", checksum: "96628ffb0ef1298f26081fb1aa242130b08cf296e80c69603118b0fe0bd2d2a4"),
+    .binaryTarget(name: "pdfx", url: "https://github.com/egislash/egislash-on-ios/releases/download/v1.0.2/pdfx.xcframework.zip", checksum: "d7a5126c96945b168faa1894204fb8f9530c82543e066955611defbe3ad208e0"),
+    .binaryTarget(name: "url_launcher_ios", url: "https://github.com/egislash/egislash-on-ios/releases/download/v1.0.2/url_launcher_ios.xcframework.zip", checksum: "8efe5bb80c3d984fcdf1981de894ff89fd33f56255d5e8c06a44cf083d0da68b"),
+    .binaryTarget(name: "webview_flutter_wkwebview", url: "https://github.com/egislash/egislash-on-ios/releases/download/v1.0.2/webview_flutter_wkwebview.xcframework.zip", checksum: "84e295da78c2d097d63d5a60312d6f4dcfacc8e4c1d0ca74f3868f4dd4533211"),
   ]
 )
