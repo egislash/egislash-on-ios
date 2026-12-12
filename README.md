@@ -1,6 +1,6 @@
 # Egislash ON SDK para iOS
 
-Swift Package del SDK del participante de Egislash ON (versión 1.0.0). Es el mismo SDK que corre
+Swift Package del SDK del participante de Egislash ON (versión 1.0.1). Es el mismo SDK que corre
 en web y Android: se ve y se mueve igual, y la marca, los colores y los textos salen de la consola.
 
 ## Integración en 5 minutos
@@ -21,10 +21,10 @@ La llave `sk_` vive solo en tu backend. La app recibe únicamente el `hostedLink
 https://github.com/egislash/egislash-on-ios
 ```
 
-con la regla *Up to Next Major Version* desde `1.0.0`. O en un `Package.swift`:
+con la regla *Up to Next Major Version* desde `1.0.1`. O en un `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/egislash/egislash-on-ios", from: "1.0.0")
+.package(url: "https://github.com/egislash/egislash-on-ios", from: "1.0.1")
 ```
 
 Mínimo iOS 15. Agrega al `Info.plist` de tu app las tres llaves que un flujo puede pedir (cada
