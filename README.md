@@ -1,6 +1,6 @@
 # Egislash ON SDK para iOS
 
-Swift Package del SDK del participante de Egislash ON (versión 1.0.3). Es el mismo SDK que corre
+Swift Package del SDK del participante de Egislash ON (versión 1.0.4). Es el mismo SDK que corre
 en web y Android: se ve y se mueve igual, y la marca, los colores y los textos salen de la consola.
 
 ## Integración en 5 minutos
@@ -21,10 +21,10 @@ La llave `sk_` vive solo en tu backend. La app recibe únicamente el `hostedLink
 https://github.com/egislash/egislash-on-ios
 ```
 
-con la regla *Up to Next Major Version* desde `1.0.3`. O en un `Package.swift`:
+con la regla *Up to Next Major Version* desde `1.0.4`. O en un `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/egislash/egislash-on-ios", from: "1.0.3")
+.package(url: "https://github.com/egislash/egislash-on-ios", from: "1.0.4")
 ```
 
 Mínimo iOS 15. Agrega al `Info.plist` de tu app las tres llaves que un flujo puede pedir (cada
@@ -128,7 +128,8 @@ cámara del SDK.
 
 | Versión | Estado |
 |---|---|
-| 1.0.3 | Vigente. Mientras la pantalla se graba o se duplica, el SDK queda tapado; las capturas sueltas se registran. |
+| 1.0.3 | Funciona. Mientras la pantalla se graba o se duplica, el SDK queda tapado; las capturas sueltas se registran. |
+| 1.0.4 | Vigente. La cámara (documento y prueba de vida) toma los colores, la forma y los textos de la marca configurada en la consola, en el idioma de la sesión. |
 | 1.0.2 | Funciona. Sin producción en el SDK, el valor por omisión (`production`) usa sandbox. |
 | 1.0.1 | Funciona; pedir `production` (el valor por omisión) responde `failed(sdkError)` mientras no haya producción. |
 | 1.0.0 | **Retirada: no usar.** La captura de documento abría una página equivocada. |

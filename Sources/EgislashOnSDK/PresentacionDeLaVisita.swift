@@ -1,14 +1,8 @@
 import os
 import UIKit
 
-/// El registro del SDK. Solo frases fijas: nunca el token, la liga ni datos de la persona.
 let registroDelSdk = Logger(subsystem: "com.egislash.on.sdk", category: "EgislashOnSDK")
 
-/// Presenta UNA visita y espera su resultado (plan §2: un motor por visita, destruido al salir).
-///
-/// Antes de crear el motor descarta lo que no puede abrir y devuelve `sdkError` sin pantalla:
-/// una petición en blanco, otra visita abierta o un presentador fuera de la ventana (UIKit
-/// ignoraría el `present` y la llamada no terminaría nunca).
 @MainActor
 enum PresentacionDeLaVisita {
   private static var abierta = false
@@ -42,7 +36,6 @@ enum PresentacionDeLaVisita {
     }
   }
 
-  /// El que está al frente: si el presentador ya presenta algo, se presenta encima de eso.
   static func controladorSuperior(desde controlador: UIViewController) -> UIViewController {
     var actual = controlador
     while let presentado = actual.presentedViewController, !presentado.isBeingDismissed {

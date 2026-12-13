@@ -1,14 +1,6 @@
 import Flutter
 import Foundation
 
-/// El canal `egislash` entre la fachada y Dart (plan §4), sobre el contrato Pigeon `EgislashHostApi`
-/// (`CanalEgislash.g.swift`, generado; no se edita). Dart llama a la fachada:
-/// - `iniciar()` → la petición de la app; Dart la valida (token `st_…` o liga de un host permitido).
-/// - `terminar(fin:)` → cómo terminó la visita; la fachada cierra la pantalla.
-///
-/// Es el ÚNICO archivo que traduce entre los tipos públicos (`EgislashOnRequest`, `EgislashOnResult`) y
-/// los generados: si el contrato cambia, ni `EgislashOnViewController` ni la API pública se enteran.
-/// Nunca registra el token.
 final class CanalEgislash: EgislashHostApi {
   private let messenger: FlutterBinaryMessenger
   private let request: EgislashOnRequest
@@ -25,7 +17,6 @@ final class CanalEgislash: EgislashHostApi {
     EgislashHostApiSetup.setUp(binaryMessenger: messenger, api: self)
   }
 
-  /// Quita los manejadores del motor; después de esto Dart ya no puede hablar con la fachada.
   func desconectar() {
     EgislashHostApiSetup.setUp(binaryMessenger: messenger, api: nil)
   }

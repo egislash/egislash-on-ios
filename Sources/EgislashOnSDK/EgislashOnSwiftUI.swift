@@ -2,13 +2,6 @@ import SwiftUI
 import UIKit
 
 extension View {
-  /// Presenta el SDK cuando `isPresented` pasa a `true` y lo regresa a `false` al terminar (plan §3).
-  ///
-  /// ```swift
-  /// .egislashOn(isPresented: $verificando, token: hostedLinkToken) { result in
-  ///     if case .completed(let sessionId) = result { esperarWebhook(sessionId) }
-  /// }
-  /// ```
   public func egislashOn(
     isPresented: Binding<Bool>,
     token: String,
@@ -23,7 +16,6 @@ extension View {
     )
   }
 
-  /// Como `egislashOn(isPresented:token:…)`, con la liga completa (`https://…/?st=…`).
   public func egislashOn(
     isPresented: Binding<Bool>,
     link: URL,
@@ -38,7 +30,6 @@ extension View {
     )
   }
 
-  /// Como `egislashOn(isPresented:token:…)`, con una petición ya armada.
   public func egislashOn(
     isPresented: Binding<Bool>,
     request: EgislashOnRequest,
@@ -48,7 +39,6 @@ extension View {
   }
 }
 
-/// Un controlador invisible en la jerarquía de la vista: es desde donde UIKit presenta el SDK.
 private struct PresentadorEgislash: UIViewControllerRepresentable {
   @Binding var isPresented: Bool
   let request: EgislashOnRequest
@@ -70,7 +60,6 @@ private struct PresentadorEgislash: UIViewControllerRepresentable {
     let peticion = request
     let entregar = onResult
     let coordinador = context.coordinator
-    // Fuera del ciclo de actualización: presentar dentro de él lo rechaza UIKit.
     Task { @MainActor in
       let resultado = await EgislashOn.start(from: ancla, request: peticion)
       coordinador.abierta = false
