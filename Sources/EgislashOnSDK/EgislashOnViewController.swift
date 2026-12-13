@@ -9,7 +9,8 @@ import UIKit
 /// - Registra los plugins del módulo (cámara, WebView, llave del dispositivo…) en ESE motor.
 /// - Conecta el canal `egislash`: Dart pide la petición y, al terminar, la fachada cierra.
 /// - Entrega el resultado UNA sola vez. Si la app la cierra por su cuenta, es `cancelled`.
-/// - Capturas de pantalla: iOS no tiene equivalente a `FLAG_SECURE` (plan §6, riesgo declarado).
+/// - Capturas: iOS no tiene `FLAG_SECURE` (plan §6). Mientras la pantalla se graba o se duplica, la
+///   tapa `ProteccionDeCaptura`; una captura suelta no se puede impedir.
 /// - No registra el token en ningún log.
 final class EgislashOnViewController: FlutterViewController {
   /// Nombre de la entrada Dart (`@pragma('vm:entry-point')`), el mismo que en Android.
@@ -19,6 +20,7 @@ final class EgislashOnViewController: FlutterViewController {
   private var canal: CanalEgislash?
   private var alTerminar: ((EgislashOnResult) -> Void)?
   private var resultado: EgislashOnResult?
+  private let proteccion: ProteccionDeCaptura
 
   init?(request: EgislashOnRequest, alTerminar: @escaping (EgislashOnResult) -> Void) {
     let motor = FlutterEngine(name: "egislash", project: nil, allowHeadlessExecution: false)
@@ -27,6 +29,7 @@ final class EgislashOnViewController: FlutterViewController {
     GeneratedPluginRegistrant.register(with: motor)
     self.motor = motor
     self.alTerminar = alTerminar
+    proteccion = ProteccionDeCaptura(idioma: request.idiomaBCP47)
     super.init(engine: motor, nibName: nil, bundle: nil)
     canal = CanalEgislash(messenger: motor.binaryMessenger, request: request) { [weak self] resultado in
       self?.cerrar(con: resultado)
@@ -43,11 +46,23 @@ final class EgislashOnViewController: FlutterViewController {
   private func cerrar(con resultado: EgislashOnResult) {
     guard alTerminar != nil, self.resultado == nil else { return }
     self.resultado = resultado
+    // UIKit ignora un `dismiss` a media animación de entrada (p. ej. una liga con otra forma, que
+    // Dart rechaza enseguida): en ese caso cierra `viewDidAppear`.
+    if !isBeingPresented { irse() }
+  }
+
+  private func irse() {
     if let presentador = presentingViewController, !isBeingDismissed {
       presentador.dismiss(animated: true)
     } else {
       entregar()
     }
+  }
+
+  override func viewDidAppear(_ animated: Bool) {
+    super.viewDidAppear(animated)
+    if let ventana = viewIfLoaded?.window { proteccion.vigilar(ventana) }
+    if resultado != nil, alTerminar != nil { irse() }
   }
 
   override func viewDidDisappear(_ animated: Bool) {
@@ -63,6 +78,7 @@ final class EgislashOnViewController: FlutterViewController {
   private func entregar() {
     guard let alTerminar else { return }
     self.alTerminar = nil
+    proteccion.dejar()
     canal?.desconectar()
     canal = nil
     motor.destroyContext()

@@ -1,6 +1,6 @@
 # Egislash ON SDK para iOS
 
-Swift Package del SDK del participante de Egislash ON (versión 1.0.2). Es el mismo SDK que corre
+Swift Package del SDK del participante de Egislash ON (versión 1.0.3). Es el mismo SDK que corre
 en web y Android: se ve y se mueve igual, y la marca, los colores y los textos salen de la consola.
 
 ## Integración en 5 minutos
@@ -21,10 +21,10 @@ La llave `sk_` vive solo en tu backend. La app recibe únicamente el `hostedLink
 https://github.com/egislash/egislash-on-ios
 ```
 
-con la regla *Up to Next Major Version* desde `1.0.2`. O en un `Package.swift`:
+con la regla *Up to Next Major Version* desde `1.0.3`. O en un `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/egislash/egislash-on-ios", from: "1.0.2")
+.package(url: "https://github.com/egislash/egislash-on-ios", from: "1.0.3")
 ```
 
 Mínimo iOS 15. Agrega al `Info.plist` de tu app las tres llaves que un flujo puede pedir (cada
@@ -99,14 +99,37 @@ SHA-256: F0:76:19:8B:75:73:0C:37:2B:3E:53:4E:F5:AB:CB:A5:90:21:DE:EF:AC:B9:C0:BA
 `Flutter.xcframework` conserva la firma de su autor (FLUTTER.IO LLC). Cada zip se verifica además
 con su checksum en `Package.swift`.
 
-El paquete trae su `PrivacyInfo.xcprivacy` (sin rastreo) y cada componente binario el suyo. Mientras
-el SDK está abierto, iOS no permite impedir capturas de pantalla.
+El paquete trae su `PrivacyInfo.xcprivacy` (sin rastreo) y cada componente binario el suyo.
+
+### Capturas y grabación de pantalla
+
+iOS no tiene una API pública para impedir capturas (no hay equivalente a `FLAG_SECURE` de Android).
+Mientras el SDK está abierto hace lo que iOS sí permite:
+
+- **Grabación o duplicado de pantalla** (grabación del sistema, AirPlay, cable o QuickTime): mientras
+  dura, el SDK tapa la pantalla con un fondo negro y una frase que pide detenerla, y guarda el
+  teclado. La grabación sale en negro. Al detenerla, la persona sigue donde estaba; al cerrar el
+  SDK, tu app queda como estaba. Lo detecta con `sceneCaptureState` (iOS 17+) o
+  `UIScreen.isCaptured` (iOS 15-16).
+- **Captura de pantalla suelta**: no se puede impedir. iOS avisa cuando la imagen ya se guardó; el
+  SDK solo lo anota en su registro, sin datos de la persona.
+
+Límites: es una reacción, no un bloqueo. El cuadro que ya estaba en pantalla cuando empezó la
+grabación puede quedar en ella, y una cámara externa siempre puede fotografiar la pantalla. Si iOS
+reporta una grabación que no existe, el SDK queda tapado hasta que iOS deje de reportarla.
+
+El SDK no usa el truco de meter la pantalla en la capa de un campo de contraseña
+(`isSecureTextEntry`) para que las capturas salgan en negro. Apple dice que es un efecto secundario
+sin garantía entre versiones de iOS, depende de vistas internas de UIKit que ya cambiaron entre
+iOS 15 y 18, y envolver la vista de Flutter así pone en riesgo los toques, la accesibilidad y la
+cámara del SDK.
 
 ## Versiones
 
 | Versión | Estado |
 |---|---|
-| 1.0.2 | Vigente. Sin producción en el SDK, el valor por omisión (`production`) usa sandbox. |
+| 1.0.3 | Vigente. Mientras la pantalla se graba o se duplica, el SDK queda tapado; las capturas sueltas se registran. |
+| 1.0.2 | Funciona. Sin producción en el SDK, el valor por omisión (`production`) usa sandbox. |
 | 1.0.1 | Funciona; pedir `production` (el valor por omisión) responde `failed(sdkError)` mientras no haya producción. |
 | 1.0.0 | **Retirada: no usar.** La captura de documento abría una página equivocada. |
 
